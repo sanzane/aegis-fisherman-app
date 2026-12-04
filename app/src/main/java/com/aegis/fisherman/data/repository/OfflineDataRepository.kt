@@ -12,6 +12,7 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
@@ -29,23 +30,47 @@ class OfflineDataRepository(
     fun observeFishSpecies(): Flow<List<FishSpecies>> =
         db.fishSpeciesDao().getAll().map { list -> list.map { it.toModel() } }
 
+    suspend fun getFishSpeciesCatalogue(): List<FishSpecies> = withContext(Dispatchers.IO) {
+        if (db.fishSpeciesDao().count() == 0) {
+            seedIfEmpty()
+        }
+        db.fishSpeciesDao().getAll().first().map { it.toModel() }
+    }
+
     fun observeRestrictedZones(): Flow<List<RestrictedZone>> =
         db.restrictedZoneDao().getAll().map { list -> list.map { it.toModel() } }
 
-    /** Seeds the local DB from bundled assets on first run. Safe to call every launch. */
+    fun observeSavedSpots(): Flow<List<com.aegis.fisherman.data.db.SavedSpotEntity>> =
+        db.savedSpotDao().getAll()
+
+    suspend fun saveSpot(name: String, lat: Double, lng: Double, depth: Double?) = withContext(Dispatchers.IO) {
+        db.savedSpotDao().insert(
+            com.aegis.fisherman.data.db.SavedSpotEntity(
+                name = name,
+                latitude = lat,
+                longitude = lng,
+                depthMeters = depth,
+                timestampEpochSec = java.time.Instant.now().epochSecond
+            )
+        )
+    }
+
+    suspend fun deleteSpot(id: Long) = withContext(Dispatchers.IO) {
+        db.savedSpotDao().delete(id)
+    }
+
+    /** Updates the local DB from bundled assets. Call on every launch to sync with latest APK data. */
     suspend fun seedIfEmpty() = withContext(Dispatchers.IO) {
-        if (db.fishSpeciesDao().count() == 0) {
-            val json = context.assets.open("fish_species_seed.json").bufferedReader().use { it.readText() }
-            val type = object : TypeToken<List<FishSpeciesSeed>>() {}.type
-            val seed: List<FishSpeciesSeed> = gson.fromJson(json, type)
-            db.fishSpeciesDao().upsertAll(seed.map { it.toEntity() })
-        }
-        if (db.restrictedZoneDao().count() == 0) {
-            val json = context.assets.open("restricted_zones_seed.json").bufferedReader().use { it.readText() }
-            val type = object : TypeToken<List<RestrictedZoneSeed>>() {}.type
-            val seed: List<RestrictedZoneSeed> = gson.fromJson(json, type)
-            db.restrictedZoneDao().upsertAll(seed.map { it.toEntity() })
-        }
+        // Always refresh from assets in this version to ensure the SIH dataset is loaded
+        val fishJson = context.assets.open("fish_species_seed.json").bufferedReader().use { it.readText() }
+        val fishType = object : TypeToken<List<FishSpeciesSeed>>() {}.type
+        val fishSeed: List<FishSpeciesSeed> = gson.fromJson(fishJson, fishType)
+        db.fishSpeciesDao().upsertAll(fishSeed.map { it.toEntity() })
+
+        val zoneJson = context.assets.open("restricted_zones_seed.json").bufferedReader().use { it.readText() }
+        val zoneType = object : TypeToken<List<RestrictedZoneSeed>>() {}.type
+        val zoneSeed: List<RestrictedZoneSeed> = gson.fromJson(zoneJson, zoneType)
+        db.restrictedZoneDao().upsertAll(zoneSeed.map { it.toEntity() })
     }
 
     // --- seed JSON shapes (kept separate from the DB entities so the bundled file format can
@@ -84,7 +109,7 @@ class OfflineDataRepository(
 
     private fun RestrictedZoneEntity.toModel() = RestrictedZone(
         id, name,
-        RestrictedZoneType.valueOf(type),
+        RestrictedZoneType.entries.find { it.name == type } ?: RestrictedZoneType.INTERNATIONAL_BOUNDARY,
         description,
         GeoUtils.polygonFromJson(polygonJson)
     )

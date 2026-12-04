@@ -18,5 +18,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AEGIS Fisherman"
+rootProject.name = "Aegis"
 include(":app")

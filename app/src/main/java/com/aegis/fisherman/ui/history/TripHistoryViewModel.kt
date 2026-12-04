@@ -28,7 +28,10 @@ class TripHistoryViewModel : ViewModel() {
             else boatRepository.getTripEntries(tripId)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    fun selectTrip(tripId: String) {
+    /**
+     * Pass null to clear the selection and return to the trip-list view.
+     */
+    fun selectTrip(tripId: String?) {
         _selectedTripId.value = tripId
     }
 }

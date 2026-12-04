@@ -3,9 +3,11 @@ package com.aegis.fisherman
 import android.content.Context
 import com.aegis.fisherman.ble.BoatBleManager
 import com.aegis.fisherman.data.db.AegisDatabase
+import com.aegis.fisherman.data.preferences.UserPreferencesRepository
 import com.aegis.fisherman.data.repository.BathymetryRepository
 import com.aegis.fisherman.data.repository.BoatRepository
 import com.aegis.fisherman.data.repository.OfflineDataRepository
+import com.aegis.fisherman.data.repository.TideRepository
 import com.aegis.fisherman.data.repository.WeatherRepository
 
 /**
@@ -37,6 +39,14 @@ object AegisServices {
 
     val bathymetryRepository: BathymetryRepository by lazy {
         BathymetryRepository(requireContext())
+    }
+
+    val tideRepository: TideRepository by lazy {
+        TideRepository()
+    }
+
+    val userPreferencesRepository: UserPreferencesRepository by lazy {
+        UserPreferencesRepository(requireContext())
     }
 
     fun init(context: Context) {

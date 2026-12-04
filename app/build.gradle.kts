@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.aegis.fisherman"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.aegis.fisherman"
@@ -34,10 +34,15 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
+        freeCompilerArgs += "-Xskip-metadata-version-check"
     }
 
     buildFeatures {
         compose = true
+    }
+
+    androidResources {
+        noCompress += "tflite"
     }
 
     packaging {
@@ -67,9 +72,9 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.7.7")
 
     // Room (local offline database: trip logs, cached weather, fish species, restricted zones)
-    implementation("androidx.room:room-runtime:2.6.1")
-    implementation("androidx.room:room-ktx:2.6.1")
-    ksp("androidx.room:room-compiler:2.6.1")
+    implementation("androidx.room:room-runtime:2.8.4")
+    implementation("androidx.room:room-ktx:2.8.4")
+    ksp("androidx.room:room-compiler:2.8.4")
 
     // WorkManager (background "sync before you sail" downloads)
     implementation("androidx.work:work-runtime-ktx:2.9.0")
@@ -81,8 +86,14 @@ dependencies {
     // JSON parsing for BLE payloads from the ESP32 and for bundled/downloaded data packs
     implementation("com.google.code.gson:gson:2.11.0")
 
+    // DataStore (user preferences: home fishing ground, country code for SOS calls)
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
+
     // Base Material theme (XML) required by the manifest's launch theme
     implementation("com.google.android.material:material:1.12.0")
+
+    // Offline ML inference (LiteRT) for fish species classification
+    implementation("com.google.ai.edge.litert:litert:2.3.0")
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")

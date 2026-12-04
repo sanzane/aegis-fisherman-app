@@ -1,4 +1,4 @@
-# AEGIS Fisherman App — Android Scaffold
+# Aegis App — Android Scaffold
 
 A companion Android app for the AEGIS boat unit (ESP32 + GPS + LoRa + SD card). The phone
 connects to the boat unit over **Bluetooth Low Energy** to mirror the safety data it already

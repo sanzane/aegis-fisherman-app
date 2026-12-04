@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(unzip -p \"/c/Users/prane/.gradle/caches/9.5.0/transforms/2505ed88c82ddf0ff3efd6f0758ca05e/transformed/osmdroid-android-6.1.18-runtime.jar\" org/osmdroid/views/MapView.class)",
+      "Bash(javap -p -)",
+      "Bash(javap -p org/osmdroid/views/MapView.class)",
+      "WebFetch(domain:github.com)",
+      "Bash(./gradlew :app:compileDebugKotlin)",
+      "WebSearch",
+      "WebFetch(domain:www.javadoc.io)",
+      "Bash(./gradlew :app:assembleDebug)",
+      "Bash(./gradlew compileDebugKotlin)",
+      "Bash(git add *)"
+    ]
+  }
+}

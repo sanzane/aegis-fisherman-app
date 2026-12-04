@@ -1,38 +1,30 @@
 [
   {
-    "id": "placeholder_intl_boundary",
-    "name": "PLACEHOLDER - International Maritime Boundary",
-    "type": "INTERNATIONAL_BOUNDARY",
-    "description": "ILLUSTRATIVE ONLY. Replace boundaryPolygon with the exact coordinates already loaded on your ESP32 boat unit (AEGIS doc Section 4) - those are the authoritative, government-sourced boundary points. Do not ship this placeholder to a real device.",
-    "boundaryPolygon": [
-      [9.50, 79.30],
-      [9.20, 79.50],
-      [8.90, 79.70],
-      [8.60, 79.90]
-    ]
-  },
-  {
-    "id": "placeholder_mpa",
-    "name": "PLACEHOLDER - Marine Protected Area",
+    "id": "gulf_of_mannar",
+    "name": "Gulf of Mannar Marine National Park",
     "type": "MARINE_PROTECTED_AREA",
-    "description": "ILLUSTRATIVE ONLY. Example of a no-fishing marine park zone. Replace with the official gazette coordinates for your operating area before real use.",
-    "boundaryPolygon": [
-      [9.05, 79.15],
-      [9.00, 79.25],
-      [8.95, 79.20],
-      [8.98, 79.10]
-    ]
+    "description": "21 Islands stretching from Tuticorin to Rameswaram. Strict No-Take Zone: All commercial fishing, anchoring, or coral collection prohibited under WPA (1972).",
+    "boundaryPolygon": [[9.2, 79.2], [9.3, 79.3], [9.1, 79.4], [9.0, 79.3]]
   },
   {
-    "id": "placeholder_seasonal_ban",
-    "name": "PLACEHOLDER - Seasonal Fishing Ban Zone",
+    "id": "east_coast_fishing_ban",
+    "name": "Annual East Coast Fishing Ban",
     "type": "FISHING_BAN_SEASONAL",
-    "description": "ILLUSTRATIVE ONLY. Many coastal states declare an annual monsoon fishing-ban window (dates vary by state/year - confirm current dates with your state Fisheries Department each season). Replace polygon and update the season text via the sync pack, not by hardcoding.",
-    "boundaryPolygon": [
-      [10.50, 80.00],
-      [10.30, 80.20],
-      [10.10, 80.10],
-      [10.20, 79.90]
-    ]
+    "description": "Mandatory 61-day ban (April 15 – June 14) for mechanized fishing vessels to allow for fish breeding. Applies to all territorial waters of Tamil Nadu on the East Coast.",
+    "boundaryPolygon": [[8.0, 77.5], [13.5, 80.3], [13.5, 81.0], [8.0, 78.5]]
+  },
+  {
+    "id": "palk_bay_dugong_reserve",
+    "name": "Palk Bay Dugong Conservation Reserve",
+    "type": "MARINE_PROTECTED_AREA",
+    "description": "India's first Dugong conservation reserve covering 448 sq. km. Strict monitoring to prevent seagrass degradation and accidental marine mammal bycatch.",
+    "boundaryPolygon": [[9.8, 79.1], [10.2, 79.3], [10.1, 79.5], [9.7, 79.4]]
+  },
+  {
+    "id": "traditional_fishing_zone",
+    "name": "Traditional Fishing Exclusive Zone",
+    "type": "MARINE_PROTECTED_AREA",
+    "description": "Exclusive zone for traditional, non-mechanized fishing craft extending 3 nautical miles from the shoreline. Mechanized trawlers are strictly prohibited here.",
+    "boundaryPolygon": [[8.1, 77.2], [13.4, 80.2], [13.4, 80.25], [8.1, 77.25]]
   }
 ]

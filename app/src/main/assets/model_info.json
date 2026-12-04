@@ -1,0 +1,85 @@
+{
+  "model_name": "AEGIS FishGuard",
+  "model_version": "1.0.0",
+  "exported_at_utc": "2026-12-04T18:28:53.014220+00:00",
+  "model_architecture": "MobileNetV3Large transfer learning + custom classification head",
+  "runtime": "LiteRT / TensorFlow Lite (FLOAT32, TFLITE_BUILTINS)",
+  "model_file": "fishguard_mobilenetv3.tflite",
+  "class_count": 8,
+  "input_tensor": {
+    "name": "serving_default_rgb_image:0",
+    "shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "shape_signature": [
+      -1,
+      224,
+      224,
+      3
+    ],
+    "layout": "NHWC",
+    "dtype": "FLOAT32",
+    "color_format": "RGB",
+    "bgr_conversion_required": false,
+    "resize_width": 224,
+    "resize_height": 224,
+    "resize_method": "bilinear",
+    "aspect_ratio_handling": "direct_stretch_to_224x224_matching_training",
+    "pixel_range": [
+      0.0,
+      255.0
+    ],
+    "external_normalization": "NONE (model internally embeds Rescaling(scale=1/127.5, offset=-1.0))"
+  },
+  "output_tensor": {
+    "name": "StatefulPartitionedCall_1:0",
+    "shape": [
+      1,
+      8
+    ],
+    "shape_signature": [
+      -1,
+      8
+    ],
+    "dtype": "FLOAT32",
+    "semantics": "softmax_probabilities_over_8_classes"
+  },
+  "recommended_thresholds": {
+    "confidence_threshold": 0.65,
+    "margin_threshold": 0.15,
+    "unknown_display_label": "Undefined",
+    "note": "Closed-set softmax classifier trained on 8 fish/prawn classes; does NOT guarantee detection of arbitrary non-fish objects on its own."
+  },
+  "builtin_operators": [
+    "ADD",
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "FULLY_CONNECTED",
+    "HARD_SWISH",
+    "MEAN",
+    "MUL",
+    "SOFTMAX"
+  ],
+  "performance": {
+    "file_size_bytes": 12939292,
+    "file_size_mb": 12.3399,
+    "threads": 4,
+    "model_init_ms": 10.19,
+    "cold_first_inference_ms": 2.85,
+    "steady_cpu_mean_ms": 2.44,
+    "steady_cpu_median_ms": 2.4,
+    "steady_cpu_p95_ms": 3.08,
+    "steady_cpu_min_ms": 1.94,
+    "steady_cpu_max_ms": 3.35,
+    "estimated_tensor_arena_mb": 40.45,
+    "python_traced_peak_alloc_mb": 0.0,
+    "python_traced_current_alloc_mb": 0.0,
+    "offline_verified": true,
+    "requires_internet": false
+  },
+  "offline_capable": true,
+  "requires_internet": false
+}

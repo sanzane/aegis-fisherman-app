@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "notes": "Populate verified species details manually. IUCN conservation_status and Indian legal catch_advisory are distinct and must be sourced independently.",
+  "species": [
+    {
+      "species_id": "type_1_pomfret",
+      "dataset_label": "Pomfret",
+      "english_name": null,
+      "tamil_name": null,
+      "scientific_name": null,
+      "conservation_status": null,
+      "catch_advisory": null,
+      "sources": null,
+      "metadata_verified": false
+    },
+    {
+      "species_id": "mackerel",
+      "dataset_label": "Mackerel",
+      "english_name": null,
+      "tamil_name": null,
+      "scientific_name": null,
+      "conservation_status": null,
+      "catch_advisory": null,
+      "sources": null,
+      "metadata_verified": false
+    },
+    {
+      "species_id": "black_snapper",
+      "dataset_label": "Black Snapper",
+      "english_name": null,
+      "tamil_name": null,
+      "scientific_name": null,
+      "conservation_status": null,
+      "catch_advisory": null,
+      "sources": null,
+      "metadata_verified": false
+    },
+    {
+      "species_id": "indian_carp",
+      "dataset_label": "Indian Carp",
+      "english_name": null,
+      "tamil_name": null,
+      "scientific_name": null,
+      "conservation_status": null,
+      "catch_advisory": null,
+      "sources": null,
+      "metadata_verified": false
+    },
+    {
+      "species_id": "prawn",
+      "dataset_label": "Prawn",
+      "english_name": null,
+      "tamil_name": null,
+      "scientific_name": null,
+      "conservation_status": null,
+      "catch_advisory": null,
+      "sources": null,
+      "metadata_verified": false
+    },
+    {
+      "species_id": "pink_perch",
+      "dataset_label": "Pink Perch",
+      "english_name": null,
+      "tamil_name": null,
+      "scientific_name": null,
+      "conservation_status": null,
+      "catch_advisory": null,
+      "sources": null,
+      "metadata_verified": false
+    },
+    {
+      "species_id": "indian_carp",
+      "dataset_label": "Indian Carp",
+      "english_name": null,
+      "tamil_name": null,
+      "scientific_name": null,
+      "conservation_status": null,
+      "catch_advisory": null,
+      "sources": null,
+      "metadata_verified": false
+    },
+    {
+      "species_id": "type_8_black_pomfret",
+      "dataset_label": "Black Pomfret",
+      "english_name": null,
+      "tamil_name": null,
+      "scientific_name": null,
+      "conservation_status": null,
+      "catch_advisory": null,
+      "sources": null,
+      "metadata_verified": false
+    }
+  ]
+}
