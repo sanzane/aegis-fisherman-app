@@ -29,7 +29,7 @@ object FishSpeciesResolver {
         result: FishClassifier.ClassificationResult,
         catalogue: List<FishSpecies>
     ): IdentifiedFishOutcome {
-        if (result.isUnknown) {
+        if (result.status != PredictionStatus.ACCEPTED_FISH || result.isUnknown) {
             return IdentifiedFishOutcome(
                 classification = result,
                 matchedSpecies = null,

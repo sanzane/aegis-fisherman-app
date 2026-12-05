@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "selected_method": "cosine_centroid",
+  "embedding_layer": "global_avg_pool",
+  "embedding_dim": 960,
+  "num_classes": 8,
+  "species_ids": [
+    "type_1_pomfret",
+    "mackerel",
+    "black_snapper",
+    "indian_carp",
+    "prawn",
+    "pink_perch",
+    "indian_carp",
+    "type_8_black_pomfret"
+  ],
+  "thresholds": {
+    "reject_threshold": 0.35,
+    "accept_threshold": 0.5054,
+    "confidence_threshold": 0.65,
+    "margin_threshold": 0.15
+  },
+  "quality_thresholds": {
+    "min_brightness": 20.0,
+    "max_brightness": 245.0,
+    "min_blur_variance": 15.0,
+    "min_std": 5.0
+  },
+  "per_class_val_p01_cosine": {
+    "type_1_pomfret": 0.7982,
+    "mackerel": 0.8034,
+    "black_snapper": 0.8027,
+    "indian_carp": 0.8646,
+    "prawn": 0.7607,
+    "pink_perch": 0.8192,
+    "type_8_black_pomfret": 0.7724
+  },
+  "calibration_data_status": {
+    "val_fish_count": 1351,
+    "non_fish_count": 13,
+    "non_fish_source": "synthetic_sanity_only_external_missing",
+    "non_fish_categories_tested": [
+      "checkerboards",
+      "random_noise",
+      "solid_colours"
+    ],
+    "production_validated": false
+  },
+  "method_comparison": {
+    "cosine_centroid": {
+      "auroc": 1.0,
+      "aupr": 1.0,
+      "fpr_at_95_tpr": 0.0,
+      "threshold_at_95_tpr": 0.4098893404006958,
+      "fish_stats": {
+        "count": 1351,
+        "min": 0.4098893404006958,
+        "p01": 0.7775832414627075,
+        "p05": 0.8230705261230469,
+        "median": 0.8999578952789307,
+        "mean": 0.8918465971946716
+      },
+      "non_fish_stats": {
+        "count": 13,
+        "min": 0.0692596584558487,
+        "median": 0.15999683737754822,
+        "mean": 0.16220512986183167,
+        "p95": 0.23270635306835175,
+        "max": 0.26124846935272217
+      },
+      "val_batch_latency_ms": 8.275,
+      "per_sample_latency_ms": 0.00613
+    },
+    "mahalanobis": {
+      "auroc": 0.9997153105961396,
+      "aupr": 0.9999972706768067,
+      "fpr_at_95_tpr": 0.0,
+      "threshold_at_95_tpr": -58.218833923339844,
+      "fish_stats": {
+        "count": 1351,
+        "min": -139.77642822265625,
+        "p01": -46.37028503417969,
+        "p05": -39.138790130615234,
+        "median": -30.416231155395508,
+        "mean": -31.203327178955078
+      },
+      "non_fish_stats": {
+        "count": 13,
+        "min": -242.7716522216797,
+        "median": -161.10858154296875,
+        "mean": -165.40415954589844,
+        "p95": -78.88969421386719,
+        "max": -77.6817398071289
+      },
+      "val_batch_latency_ms": 92.951,
+      "per_sample_latency_ms": 0.0688
+    },
+    "knn_global_k5": {
+      "auroc": 1.0,
+      "aupr": 1.0,
+      "fpr_at_95_tpr": 0.0,
+      "threshold_at_95_tpr": 0.4685446619987488,
+      "fish_stats": {
+        "count": 1351,
+        "min": 0.4685446619987488,
+        "p01": 0.8835031986236572,
+        "p05": 0.9221311807632446,
+        "median": 0.9664263725280762,
+        "mean": 0.96047043800354
+      },
+      "non_fish_stats": {
+        "count": 13,
+        "min": 0.1575409471988678,
+        "median": 0.2044285535812378,
+        "mean": 0.21326997876167297,
+        "p95": 0.28023576736450195,
+        "max": 0.2953355610370636
+      },
+      "val_batch_latency_ms": 93.46,
+      "per_sample_latency_ms": 0.06918
+    },
+    "knn_class_aware_k5": {
+      "auroc": 1.0,
+      "aupr": 1.0,
+      "fpr_at_95_tpr": 0.0,
+      "threshold_at_95_tpr": 0.4685446619987488,
+      "fish_stats": {
+        "count": 1351,
+        "min": 0.4685446619987488,
+        "p01": 0.8835031390190125,
+        "p05": 0.9221311807632446,
+        "median": 0.9664263725280762,
+        "mean": 0.96047043800354
+      },
+      "non_fish_stats": {
+        "count": 13,
+        "min": 0.11068153381347656,
+        "median": 0.17662563920021057,
+        "mean": 0.19038954377174377,
+        "p95": 0.28023579716682434,
+        "max": 0.295335590839386
+      },
+      "val_batch_latency_ms": 1708.335,
+      "per_sample_latency_ms": 1.2645
+    }
+  }
+}

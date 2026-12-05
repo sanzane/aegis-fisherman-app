@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "num_classes": 8,
+  "index_to_dataset_label": {
+    "0": "Type 1 Pomfret",
+    "1": "Type 2 Mackerel",
+    "2": "Type 3 Black Snapper",
+    "3": "Type 4 Indian Carp",
+    "4": "Type 5 Prawn",
+    "5": "Type 6 Pink Perch",
+    "6": "Type 7 Indian Carp",
+    "7": "Type 8 Black Pomfret"
+  },
+  "index_to_display_label": {
+    "0": "Pomfret",
+    "1": "Mackerel",
+    "2": "Black Snapper",
+    "3": "Indian Carp",
+    "4": "Prawn",
+    "5": "Pink Perch",
+    "6": "Indian Carp",
+    "7": "Black Pomfret"
+  },
+  "classes": [
+    {
+      "index": 0,
+      "dataset_label": "Type 1 Pomfret",
+      "display_label": "Pomfret",
+      "species_id": "type_1_pomfret",
+      "metadata_label": "Pomfret"
+    },
+    {
+      "index": 1,
+      "dataset_label": "Type 2 Mackerel",
+      "display_label": "Mackerel",
+      "species_id": "mackerel",
+      "metadata_label": "Mackerel"
+    },
+    {
+      "index": 2,
+      "dataset_label": "Type 3 Black Snapper",
+      "display_label": "Black Snapper",
+      "species_id": "black_snapper",
+      "metadata_label": "Black Snapper"
+    },
+    {
+      "index": 3,
+      "dataset_label": "Type 4 Indian Carp",
+      "display_label": "Indian Carp",
+      "species_id": "indian_carp",
+      "metadata_label": "Indian Carp"
+    },
+    {
+      "index": 4,
+      "dataset_label": "Type 5 Prawn",
+      "display_label": "Prawn",
+      "species_id": "prawn",
+      "metadata_label": "Prawn"
+    },
+    {
+      "index": 5,
+      "dataset_label": "Type 6 Pink Perch",
+      "display_label": "Pink Perch",
+      "species_id": "pink_perch",
+      "metadata_label": "Pink Perch"
+    },
+    {
+      "index": 6,
+      "dataset_label": "Type 7 Indian Carp",
+      "display_label": "Indian Carp",
+      "species_id": "indian_carp",
+      "metadata_label": "Indian Carp"
+    },
+    {
+      "index": 7,
+      "dataset_label": "Type 8 Black Pomfret",
+      "display_label": "Black Pomfret",
+      "species_id": "type_8_black_pomfret",
+      "metadata_label": "Black Pomfret"
+    }
+  ]
+}

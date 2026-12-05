@@ -1,0 +1,55 @@
+{
+  "model_name": "AEGIS FishGuard OOD Dual-Output",
+  "model_version": "1.0.0-ood",
+  "architecture": "Combined MobileNetV3Large returning (probabilities, global_avg_pool embeddings)",
+  "tflite_file": "fishguard_mobilenetv3_ood.tflite",
+  "file_size_bytes": 12941160,
+  "file_size_mb": 12.3417,
+  "input_tensor": {
+    "name": "serving_default_rgb_image:0",
+    "shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "dtype": "FLOAT32",
+    "color_format": "RGB",
+    "pixel_range": [
+      0.0,
+      255.0
+    ],
+    "external_normalization": "NONE (Rescaling embedded in model)"
+  },
+  "output_tensors": [
+    {
+      "role": "embeddings",
+      "name": "StatefulPartitionedCall_1:1",
+      "index": 251,
+      "shape": [
+        1,
+        960
+      ],
+      "dtype": "float32"
+    },
+    {
+      "role": "probabilities",
+      "name": "StatefulPartitionedCall_1:0",
+      "index": 254,
+      "shape": [
+        1,
+        8
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "parity": {
+    "generated_at_utc": "2026-12-05T19:51:42.034652+00:00",
+    "samples_tested": 40,
+    "top1_match_rate": 1.0,
+    "three_state_decision_match_rate": 1.0,
+    "max_prob_abs_diff": 2.2737367544323206e-11,
+    "max_embedding_abs_diff": 4.76837158203125e-05,
+    "max_ood_score_abs_diff": 2.384185791015625e-07
+  }
+}

@@ -79,7 +79,9 @@ import com.aegis.fisherman.AegisServices
 import com.aegis.fisherman.data.model.EmergencyContact
 import com.aegis.fisherman.data.model.FishSpecies
 import com.aegis.fisherman.data.model.RestrictedZone
+import com.aegis.fisherman.ml.FishClassifier
 import com.aegis.fisherman.ml.FishImageDecoder
+import com.aegis.fisherman.ml.PredictionStatus
 import com.aegis.fisherman.ui.components.GlassCard
 import com.aegis.fisherman.ui.theme.AegisColors
 import kotlinx.coroutines.launch
@@ -353,10 +355,15 @@ private fun IdentifyCatchCard(
     onClear: () -> Unit
 ) {
     val glowColor = when (state) {
-        is FishIdentificationState.Success -> when {
-            state.outcome.classification.isUnknown -> AegisColors.ZoneWarning
-            state.outcome.matchedSpecies?.isRestrictedOrBanned == true -> AegisColors.ZoneDanger
-            else -> AegisColors.ZoneSafe
+        is FishIdentificationState.Success -> when (state.outcome.classification.status) {
+            PredictionStatus.REJECTED_NON_FISH -> AegisColors.ZoneDanger
+            PredictionStatus.UNCERTAIN -> AegisColors.ZoneWarning
+            PredictionStatus.ACCEPTED_FISH ->
+                if (state.outcome.matchedSpecies?.isRestrictedOrBanned == true) {
+                    AegisColors.ZoneDanger
+                } else {
+                    AegisColors.ZoneSafe
+                }
         }
         is FishIdentificationState.Error -> AegisColors.ZoneDanger
         else -> Color.Transparent
@@ -498,39 +505,59 @@ private fun IdentifyCatchCard(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        if (result.isUnknown) {
-                            Text(
-                                text = "${result.displayLabel} / Uncertain",
-                                style = MaterialTheme.typography.titleLarge,
-                                color = AegisColors.ZoneWarning,
-                                fontWeight = FontWeight.ExtraBold
-                            )
-                            Text(
-                                text = result.reason,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = Color.White.copy(alpha = 0.85f)
-                            )
-                        } else {
-                            Text(
-                                text = result.displayLabel,
-                                style = MaterialTheme.typography.titleLarge,
-                                color = if (matched?.isRestrictedOrBanned == true) {
-                                    AegisColors.ZoneDanger
-                                } else {
-                                    AegisColors.ZoneSafe
-                                },
-                                fontWeight = FontWeight.ExtraBold
-                            )
-                            Text(
-                                text = "Confidence: ${(result.confidence * 100).toInt()}%",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = Color.White.copy(alpha = 0.85f)
-                            )
+                        when (result.status) {
+                            PredictionStatus.REJECTED_NON_FISH -> {
+                                Text(
+                                    text = FishClassifier.NOT_A_FISH_TITLE,
+                                    style = MaterialTheme.typography.titleLarge,
+                                    color = AegisColors.ZoneDanger,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                                Text(
+                                    text = FishClassifier.NOT_A_FISH_MESSAGE,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = Color.White.copy(alpha = 0.85f)
+                                )
+                            }
+
+                            PredictionStatus.UNCERTAIN -> {
+                                Text(
+                                    text = FishClassifier.UNCERTAIN_TITLE,
+                                    style = MaterialTheme.typography.titleLarge,
+                                    color = AegisColors.ZoneWarning,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                                Text(
+                                    text = FishClassifier.UNCERTAIN_MESSAGE,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = Color.White.copy(alpha = 0.85f)
+                                )
+                            }
+
+                            PredictionStatus.ACCEPTED_FISH -> {
+                                Text(
+                                    text = state.outcome.englishName ?: result.displayLabel,
+                                    style = MaterialTheme.typography.titleLarge,
+                                    color = if (matched?.isRestrictedOrBanned == true) {
+                                        AegisColors.ZoneDanger
+                                    } else {
+                                        AegisColors.ZoneSafe
+                                    },
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                                result.confidence?.let { conf ->
+                                    Text(
+                                        text = "Confidence: ${(conf * 100).toInt()}%",
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = Color.White.copy(alpha = 0.85f)
+                                    )
+                                }
+                            }
                         }
                     }
                 }
 
-                if (!result.isUnknown) {
+                if (result.status == PredictionStatus.ACCEPTED_FISH) {
                     HorizontalDivider(
                         modifier = Modifier.padding(vertical = 2.dp),
                         thickness = 0.5.dp,
@@ -543,7 +570,7 @@ private fun IdentifyCatchCard(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "English Name: ${state.outcome.englishName ?: "Not available in local catalogue"}",
+                        text = "English Name: ${state.outcome.englishName ?: result.displayLabel}",
                         style = MaterialTheme.typography.bodyMedium,
                         color = Color.White.copy(alpha = 0.85f)
                     )
@@ -555,17 +582,27 @@ private fun IdentifyCatchCard(
                             color = Color.White.copy(alpha = 0.65f)
                         )
                     }
-                }
-
-                if (result.top3.isNotEmpty()) {
-                    val summary = result.top3.joinToString(" · ") {
-                        "${it.displayLabel} ${(it.confidence * 100).toInt()}%"
+                    if (result.top3.isNotEmpty()) {
+                        val summary = result.top3.joinToString(" · ") {
+                            "${it.displayLabel} ${(it.confidence * 100).toInt()}%"
+                        }
+                        Text(
+                            text = "Top candidates: $summary",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.White.copy(alpha = 0.6f)
+                        )
                     }
-                    Text(
-                        text = "Top candidates: $summary",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.6f)
-                    )
+                } else {
+                    OutlinedButton(
+                        onClick = onCameraClick,
+                        modifier = Modifier.fillMaxWidth(),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)),
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
+                        Icon(Icons.Default.PhotoCamera, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Capture Again", color = Color.White, style = MaterialTheme.typography.labelLarge)
+                    }
                 }
             }
         }

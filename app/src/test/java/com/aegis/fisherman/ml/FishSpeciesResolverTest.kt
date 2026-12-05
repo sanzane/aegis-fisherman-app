@@ -105,34 +105,62 @@ class FishSpeciesResolverTest {
 
         val unknown = FishSpeciesResolver.resolve(
             FishClassifier.ClassificationResult(
+                status = PredictionStatus.UNCERTAIN,
                 isUnknown = true,
                 speciesId = null,
-                displayLabel = FishClassifier.UNDEFINED_LABEL,
+                displayLabel = FishClassifier.UNCERTAIN_TITLE,
                 datasetLabel = null,
-                confidence = 0.42f,
+                confidence = null,
                 margin = 0.05f,
+                oodScore = 0.42f,
+                qualityStatus = "PASS",
                 top3 = emptyList(),
                 reason = "Confidence 42% is below threshold 65%.",
                 metadata = null,
-                advisoryNotice = FishClassifier.MISSING_METADATA_MESSAGE
+                advisoryNotice = FishClassifier.UNCERTAIN_MESSAGE
             ),
             seedCatalogue
         )
         assertNull(unknown.matchedSpecies)
         assertNull(unknown.englishName)
         assertNull(unknown.tamilName)
+
+        val rejected = FishSpeciesResolver.resolve(
+            FishClassifier.ClassificationResult(
+                status = PredictionStatus.REJECTED_NON_FISH,
+                isUnknown = true,
+                speciesId = null,
+                displayLabel = FishClassifier.NOT_A_FISH_TITLE,
+                datasetLabel = null,
+                confidence = null,
+                margin = 0.0f,
+                oodScore = 0.12f,
+                qualityStatus = "PASS",
+                top3 = emptyList(),
+                reason = "OOD similarity below reject threshold.",
+                metadata = null,
+                advisoryNotice = FishClassifier.NOT_A_FISH_MESSAGE
+            ),
+            seedCatalogue
+        )
+        assertNull(rejected.matchedSpecies)
+        assertNull(rejected.englishName)
+        assertNull(rejected.tamilName)
     }
 
     private fun acceptedResult(speciesId: String, displayLabel: String) =
         FishClassifier.ClassificationResult(
+            status = PredictionStatus.ACCEPTED_FISH,
             isUnknown = false,
             speciesId = speciesId,
             displayLabel = displayLabel,
             datasetLabel = displayLabel,
             confidence = 0.90f,
             margin = 0.70f,
+            oodScore = 0.85f,
+            qualityStatus = "PASS",
             top3 = emptyList(),
-            reason = "Prediction accepted above confidence and margin thresholds.",
+            reason = "Prediction accepted above OOD, confidence, and margin thresholds.",
             metadata = null,
             advisoryNotice = FishClassifier.MISSING_METADATA_MESSAGE
         )

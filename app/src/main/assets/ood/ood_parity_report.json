@@ -1,0 +1,9 @@
+{
+  "generated_at_utc": "2026-12-05T19:51:42.034652+00:00",
+  "samples_tested": 40,
+  "top1_match_rate": 1.0,
+  "three_state_decision_match_rate": 1.0,
+  "max_prob_abs_diff": 2.2737367544323206e-11,
+  "max_embedding_abs_diff": 4.76837158203125e-05,
+  "max_ood_score_abs_diff": 2.384185791015625e-07
+}
